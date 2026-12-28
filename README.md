@@ -1,4 +1,4 @@
-# AMAN MUSIC — Modules 1-5
+# A.D music (formerly AMAN MUSIC) — Modules 1-5 + Online section
 
 Free, offline, no ads, no analytics, no login. Package `com.aman.music`. Music stays on the phone.
 
@@ -67,3 +67,25 @@ Bluetooth still work; favorites and play counts intact.
 - Dragging has no auto-scroll; use Move up / Move down on long lists.
 - Albums on files without an album-artist tag are split by track artist (compilations from older imports need the tag or Refresh tags).
 - Playing from a list of over 1000 songs queues a 1000-song window around the chosen song (found).
+
+## Online section (added after Module 5)
+Home > cloud icon. Search, stream and download from two free, official sources only:
+- Jamendo (Creative Commons music). Needs YOUR free client ID: create an account and application at devportal.jamendo.com, paste the
+  ID in the app once (stored on the phone, never in the code). Empty search shows this week's popular tracks.
+- Internet Archive (public-domain and live recordings): search, open an item, stream or download its MP3 files.
+Download button appears only when the source allows it ("Stream only" otherwise). Saved songs go to Music/AMAN MUSIC (Android 10+, no
+storage permission) or the app's music folder (older Android) and are added to the library like imported songs. A song already in the
+library (same title and artist) is not downloaded again. Keep the app open while a download runs.
+Streamed tracks are not added to the library, have no play history or favorite, and show no artwork.
+New permission: INTERNET (used only here). Library playback stays offline. No new dependencies.
+Deliberately NOT included: any YouTube / SoundCloud / Spotify / JioSaavn style extraction (unofficial access to copyrighted music).
+Files: new data/Online.kt, data/OnlineDownloader.kt, OnlineViewModel.kt, ui/OnlineScreen.kt. Edited: AndroidManifest.xml, data/Db.kt (one key),
+ui/Artwork.kt (skip web addresses), playback/PlaybackManager.kt + PlaybackViewModel.kt (playOnline), ui/Components.kt, HomeScreen.kt,
+AppScaffold.kt, MainActivity.kt, app/build.gradle.kts (version 0.6).
+Not compiled or tested: needs a GitHub build and a phone test, as before.
+
+## Rename and icon
+App name shown on the phone and on Home: "A.D music". Package name is still com.aman.music (changing it would break installs and data).
+Launcher icon: adaptive icon drawn in XML (res/drawable/ic_launcher_*.xml, res/mipmap-anydpi-v26): near-black background, purple disc,
+white music note; also used as the themed (monochrome) icon on Android 13+. Downloads now go to Music/A.D music.
+Backup files still use the internal format id "aman-music-backup" so older backups keep restoring.

@@ -110,12 +110,12 @@ object Backup {
     suspend fun read(ctx: Context, src: Uri): Parsed = withContext(Dispatchers.IO) {
         val text = ctx.contentResolver.openInputStream(src)?.use { it.bufferedReader(Charsets.UTF_8).readText() }
             ?: throw BackupException("Could not open that file.")
-        if (text.length > 60_000_000) throw BackupException("That file is too large to be an AMAN MUSIC backup.")
-        val root = try { JSONObject(text) } catch (e: JSONException) { throw BackupException("That file is not valid JSON, so it is not an AMAN MUSIC backup.") }
-        if (root.optString("format") != FORMAT) throw BackupException("That file is not an AMAN MUSIC backup.")
+        if (text.length > 60_000_000) throw BackupException("That file is too large to be an A.D music backup.")
+        val root = try { JSONObject(text) } catch (e: JSONException) { throw BackupException("That file is not valid JSON, so it is not an A.D music backup.") }
+        if (root.optString("format") != FORMAT) throw BackupException("That file is not an A.D music backup.")
         val v = root.optInt("version", -1)
         if (v < 1) throw BackupException("The backup has no valid version number.")
-        if (v > VERSION) throw BackupException("This backup was made by a newer AMAN MUSIC (format $v). Update the app to restore it.")
+        if (v > VERSION) throw BackupException("This backup was made by a newer A.D music (format $v). Update the app to restore it.")
         val arr = root.optJSONArray("songs") ?: throw BackupException("The backup has no song list.")
         val songs = ArrayList<BSong>(arr.length()); val ids = HashSet<Long>()
         for (i in 0 until arr.length()) {

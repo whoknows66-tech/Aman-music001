@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- purple disc (inside the 66dp safe zone) -->
+    <path android:fillColor="#7B3FE4" android:pathData="M54,54m-31,0a31,31 0 1,1 62,0a31,31 0 1,1 -62,0"/>
+    <path android:fillColor="#B47CFF" android:pathData="M54,54m-25,0a25,25 0 1,1 50,0a25,25 0 1,1 -50,0"/>
+    <!-- music note -->
+    <path android:fillColor="#FFFFFF" android:pathData="M40,66m-7,0a7,7 0 1,1 14,0a7,7 0 1,1 -14,0"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M46,36h3.5v30h-3.5z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M49.5,36c7,2 11,5 11,13c-3,-4.500 -6,-6 -11,-7z"/>
+</vector>

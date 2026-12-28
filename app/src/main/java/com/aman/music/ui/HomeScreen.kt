@@ -41,7 +41,7 @@ fun HomeScreen(lib: LibraryViewModel, currentId: String?, open: (String) -> Unit
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        "AMAN MUSIC",
+                        "A.D MUSIC",
                         style = MaterialTheme.typography.labelLarge.copy(brush = Brush.linearGradient(listOf(Purple, Color(0xFFE0C8FF))), letterSpacing = 3.sp, fontWeight = FontWeight.Bold)
                     )
                     Text(greeting, style = MaterialTheme.typography.headlineLarge)
@@ -51,6 +51,7 @@ fun HomeScreen(lib: LibraryViewModel, currentId: String?, open: (String) -> Unit
                     )
                 }
                 IconButton(a.openSearch) { Icon(Icons.Filled.Search, "Search") }
+                IconButton(a.openOnline) { Icon(Icons.Filled.Cloud, "Online music") }
                 IconButton(a.openTools) { Icon(Icons.Filled.Build, "Library tools") }
                 AddMusicButton()
             }

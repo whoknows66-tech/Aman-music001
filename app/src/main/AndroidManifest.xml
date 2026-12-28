@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- No INTERNET permission: nothing can leave the device. Files come from the system picker (no storage permission). -->
+    <!-- Library files come from the system picker (no storage permission). Internet is used only by the Online section, see below. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <!-- INTERNET: used only by the Online section (search, stream, download from Jamendo and the Internet Archive). Library playback stays offline. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>            <!-- keeps CPU awake for local playback with screen off -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>   <!-- Android 13+: show the playback notification -->
     <application
-        android:label="AMAN MUSIC"
+        android:label="A.D music"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
         android:theme="@style/Theme.AmanMusic">
         <activity android:name=".MainActivity" android:exported="true">
